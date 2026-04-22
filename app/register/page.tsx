@@ -15,7 +15,7 @@ export default function Register() {
     const res = await fetch("/api/auth/register", {
       method: "POST",
       headers: {"Content-Type": "application/json",},
-      body: JSON.stringify({ nome, email, password, tipo }),
+      body: JSON.stringify({ nome, email, password, perfil: tipo.toUpperCase() }), 
     });
 
     const data = await res.json();
@@ -24,7 +24,7 @@ export default function Register() {
       alert("Conta criada!");
       router.push("/login");
     } else {
-      alert(data.message || "Erro ao criar conta");
+      alert(data.erro || "Erro ao criar conta"); 
     }
   };
 

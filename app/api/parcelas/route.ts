@@ -18,7 +18,7 @@ export async function GET(req: Request) {
 
     // Se o token for válido, devolve as parcelas
     await connectDB();
-    const parcelas = await Parcela.find();
+    const parcelas = await Parcela.find().populate("ranchoAlocado", "nome");
     return NextResponse.json(parcelas, { status: 200 });
 
   } catch (error) {

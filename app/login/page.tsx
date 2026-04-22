@@ -31,7 +31,7 @@ export default function Login() {
       else if (perfil === "TECNICO") router.push("/tecnico");
 
     } else {
-      alert(data.message || "Erro no login");
+      alert(data.erro || "Erro no login");
     }
   };
 

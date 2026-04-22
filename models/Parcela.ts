@@ -26,6 +26,13 @@ const ParcelaSchema = new mongoose.Schema({
     enum: ["Milho", "Trigo", "Pastagem", "Outro"],
     required: true,
   },
+  
+  // -------- NOVO: LIGAÇÃO AOS ANIMAIS (ÉPICO 2) --------
+  ranchoAlocado: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Rancho", // Tem de ser exatamente igual ao nome que demos no export do modelo Rancho
+    default: null,
+  }
 
 }, { timestamps: true });
 
